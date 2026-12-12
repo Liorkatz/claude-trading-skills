@@ -1,0 +1,1874 @@
+{
+ "schema": 2,
+ "generated_at": "2026-12-12T19:21:40Z",
+ "evidence_created_at": "2026-12-12T19:21:07Z",
+ "evidence_verified": true,
+ "source": "https://github.com/tradermonty/claude-trading-skills/tree/58108806bb46b39cc6ea1995d975bc97681eaa2f",
+ "commit": "58108806bb46b39cc6ea1995d975bc97681eaa2f",
+ "rules": [
+  "כלי מסומן \"פעיל\" רק אם יש לו ריצה מוצלחת עם ראיה מהשעתיים האחרונות.",
+  "ראיה ישנה מעל שעתיים, מתאם שלא אומת או קלט חסר מסמנים את הכלי \"חסום\".",
+  "כיסוי חלקי, קישור ידני, בדיקת מבנה או קוד מקומי ללא ריצה מאומתת מסומנים \"חלקי\".",
+  "כלים ללא מימוש מסווגים: \"מחייב הרשמה\" (שירות חינמי), \"טרם הוטמע\" (יש מסלול חינמי) או \"לא רלוונטי\".",
+  "אין שירותים בתשלום. אין כאן ציון ביטחון, הסתברות הצלחה או ראיה לרווחיות."
+ ],
+ "categories": {
+  "active": {
+   "label": "פעיל",
+   "description": "ריצה מוצלחת עם ראיה מהשעתיים האחרונות",
+   "count": 7
+  },
+  "partial": {
+   "label": "חלקי",
+   "description": "כיסוי או קלטים חלקיים, קישור ידני, בדיקת מבנה או מימוש מקומי שטרם אומת בריצה",
+   "count": 10
+  },
+  "blocked": {
+   "label": "חסום",
+   "description": "ראיה ישנה, מתאם שלא אומת או נתוני קלט חסרים",
+   "count": 9
+  },
+  "requires_registration": {
+   "label": "מחייב הרשמה",
+   "description": "דורש חשבון חינמי בשירות חיצוני; לא נרשמנו בשמך",
+   "count": 4
+  },
+  "not_implemented": {
+   "label": "טרם הוטמע",
+   "description": "קיים מסלול חינמי; עדיין אין מימוש",
+   "count": 12
+  },
+  "not_relevant": {
+   "label": "לא רלוונטי",
+   "description": "מחוץ לתחום: מניות ארה״ב, צד קנייה, אופק 1–2 ימים, מסחר מדומה",
+   "count": 32
+  }
+ },
+ "roles": {
+  "selection_gate": "שער בחירה",
+  "tie_breaker": "שובר שוויון בלבד",
+  "paper_buy_gate": "שער לקנייה מדומה",
+  "research": "מחקר/תצוגה בלבד",
+  "none": "—"
+ },
+ "states": {
+  "catalog_only": "אין מימוש",
+  "partial_local_implementation_unverified": "מימוש מקומי חלקי; ריצה לא אומתה",
+  "adapter_not_verified": "מתאם קיים; ריצה לא אומתה",
+  "runtime_stale": "ראיית ריצה ישנה (מעל שעתיים)",
+  "runtime_observed": "תוצאת מחקר עדכנית",
+  "runtime_checked": "בדיקת נתונים או בקרה הושלמה",
+  "runtime_calculated": "חישוב הושלם",
+  "runtime_no_actionable_orders": "הופעל; אין הצעות לבדיקה",
+  "runtime_review_required": "הופעל; נדרש קלט להשלמת הבדיקה",
+  "runtime_partial_coverage": "כיסוי חלקי של המדגם",
+  "runtime_partial_inputs": "חסרים חלק מהקלטים",
+  "runtime_manual_link": "קישור לבדיקה ידנית בלבד",
+  "runtime_structural_check": "בדיקת מבנה בלבד",
+  "runtime_workflow_guidance": "הכוונת תהליך בלבד",
+  "runtime_partial": "תוצאה חלקית",
+  "runtime_ingest_only": "קליטת נתונים בלבד",
+  "runtime_insufficient_process_evidence": "אין מספיק ראיות תהליך",
+  "runtime_no_closed_trades": "אין עסקאות סגורות למדידה",
+  "runtime_missing_database": "אין נתונים למנוע",
+  "runtime_source_unavailable": "מקור הנתונים אינו זמין",
+  "runtime_dependency_or_source_unavailable": "תלות או מקור נתונים אינם זמינים",
+  "runtime_stale_or_unverified": "נתונים ישנים או לא מאומתים",
+  "runtime_coverage_failed": "כיסוי הנתונים נכשל",
+  "runtime_invalid": "נתונים לא תקינים",
+  "runtime_missing": "אין ראיית ריצה",
+  "unknown": "מצב לא ידוע"
+ },
+ "skills": [
+  {
+   "id": "backtest-expert",
+   "category": "partial",
+   "runtime_state": "partial_local_implementation_unverified",
+   "evidence_at": null,
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "מימוש מקומי חלקי; ריצה לא אומתה",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "local_exploratory",
+   "source_path": "skills/backtest-expert/SKILL.md",
+   "scripts": [
+    "scripts/evaluate_backtest.py"
+   ]
+  },
+  {
+   "id": "breadth-chart-analyst",
+   "category": "active",
+   "runtime_state": "runtime_observed",
+   "evidence_at": "2026-12-12T19:20:30Z",
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "תוצאת מחקר עדכנית",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "upstream_runtime_adapter",
+   "source_path": "skills/breadth-chart-analyst/SKILL.md",
+   "scripts": [
+    "scripts/detect_breadth_values.py",
+    "scripts/detect_uptrend_ratio.py",
+    "scripts/extract_chart_right_edge.py",
+    "scripts/fetch_breadth_csv.py"
+   ]
+  },
+  {
+   "id": "breakout-trade-planner",
+   "category": "partial",
+   "runtime_state": "partial_local_implementation_unverified",
+   "evidence_at": null,
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "מימוש מקומי חלקי; ריצה לא אומתה",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "local_partial_atr",
+   "source_path": "skills/breakout-trade-planner/SKILL.md",
+   "scripts": [
+    "scripts/_market_calendar.py",
+    "scripts/order_builder.py",
+    "scripts/plan_breakout_trades.py",
+    "scripts/risk_calculator.py"
+   ]
+  },
+  {
+   "id": "canslim-screener",
+   "category": "requires_registration",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "הקוד המקורי מחייב FMP_API_KEY",
+   "service": "Financial Modeling Prep (FMP) — חשבון חינמי",
+   "unlocks": "צמיחת רווח ומכירות רבעונית ונתוני בעלות לשיטת CANSLIM; ייתכן שחלק מהנתונים זמינים רק בתוכנית בתשלום",
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/canslim-screener/SKILL.md",
+   "scripts": [
+    "scripts/_price_bars.py",
+    "scripts/check_institutional_endpoint.py",
+    "scripts/finviz_stock_client.py",
+    "scripts/fmp_client.py",
+    "scripts/report_generator.py",
+    "scripts/scorer.py",
+    "scripts/screen_canslim.py"
+   ]
+  },
+  {
+   "id": "contrarian-setup-gate",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "שער החלטה לשיטת ה־COT של Shapiro בחוזים עתידיים; המערכת אינה סוחרת בחוזים והיא בצד הקנייה במניות בלבד",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/contrarian-setup-gate/SKILL.md",
+   "scripts": [
+    "scripts/gate_logic.py",
+    "scripts/run_contrarian_setup_gate.py"
+   ]
+  },
+  {
+   "id": "cot-contrarian-detector",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "ניתוח שבועי של פוזיציות COT בשווקי חוזים עתידיים; אינו אות למניה בודדת לאופק 1–2 ימים",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/cot-contrarian-detector/SKILL.md",
+   "scripts": [
+    "scripts/cot_index.py",
+    "scripts/fmp_client.py",
+    "scripts/screen_cot_crowding.py"
+   ]
+  },
+  {
+   "id": "crypto-regime-analyzer",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "שוק קריפטו; מחוץ לתחום מניות ארה״ב",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/crypto-regime-analyzer/SKILL.md",
+   "scripts": [
+    "scripts/coingecko_payloads.py",
+    "scripts/crypto_regime_analyzer.py",
+    "scripts/data_client.py",
+    "scripts/numeric_utils.py",
+    "scripts/report_generator.py",
+    "scripts/scorer.py"
+   ]
+  },
+  {
+   "id": "data-quality-checker",
+   "category": "active",
+   "runtime_state": "runtime_checked",
+   "evidence_at": "2026-12-12T19:20:30Z",
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "בדיקת נתונים או בקרה הושלמה",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "upstream_runtime_adapter",
+   "source_path": "skills/data-quality-checker/SKILL.md",
+   "scripts": [
+    "scripts/check_data_quality.py"
+   ]
+  },
+  {
+   "id": "dividend-growth-pullback-screener",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FINVIZ_API_KEY",
+    "FMP_API_KEY"
+   ],
+   "reason": "השקעת דיבידנד לטווח ארוך (וגם דורש FMP/Finviz); האופק שונה מ־1–2 ימים",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/dividend-growth-pullback-screener/SKILL.md",
+   "scripts": [
+    "scripts/dividend_history.py",
+    "scripts/fmp_client.py",
+    "scripts/screen_dividend_growth_rsi.py"
+   ]
+  },
+  {
+   "id": "downtrend-duration-analyzer",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "סטטיסטיקה היסטורית של משך תיקונים לצורך מחקר; אינו מפיק אות כניסה או יציאה ל־1–2 ימים",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/downtrend-duration-analyzer/SKILL.md",
+   "scripts": [
+    "scripts/analyze_downtrends.py",
+    "scripts/downtrend_fmp_client.py",
+    "scripts/evaluation_coverage.py",
+    "scripts/fmp_client.py",
+    "scripts/generate_histogram_html.py"
+   ]
+  },
+  {
+   "id": "drawdown-circuit-breaker",
+   "category": "active",
+   "runtime_state": "runtime_checked",
+   "evidence_at": "2026-12-12T19:21:07Z",
+   "role": "paper_buy_gate",
+   "selection_integration": false,
+   "approval_integration": true,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "בדיקת נתונים או בקרה הושלמה",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/drawdown-circuit-breaker/SKILL.md",
+   "scripts": [
+    "scripts/_market_calendar.py",
+    "scripts/check_circuit_breaker.py"
+   ]
+  },
+  {
+   "id": "dual-axis-skill-reviewer",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "ALPACA_API_KEY",
+    "FINVIZ_API_KEY",
+    "FMP_API_KEY"
+   ],
+   "reason": "כלי מטא לבקרת איכות של קבצי Skills; אינו כלי ניתוח שוק",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/dual-axis-skill-reviewer/SKILL.md",
+   "scripts": [
+    "scripts/run_dual_axis_review.py"
+   ]
+  },
+  {
+   "id": "earnings-calendar",
+   "category": "requires_registration",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "אין מקור חינמי ללא הרשמה למועדי דוחות עתידיים; SEC מספק רק דוחות שכבר פורסמו",
+   "service": "Financial Modeling Prep (FMP) — חשבון חינמי",
+   "unlocks": "מועדי דוחות קרובים: סינון סיכון אירוע לפני מסחר של 1–2 ימים",
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/earnings-calendar/SKILL.md",
+   "scripts": [
+    "scripts/_fmp_compat.py",
+    "scripts/fetch_earnings_fmp.py",
+    "scripts/fmp_client.py",
+    "scripts/generate_report.py"
+   ]
+  },
+  {
+   "id": "earnings-trade-analyzer",
+   "category": "not_implemented",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "טרם מומש",
+   "service": null,
+   "unlocks": null,
+   "free_path": "SEC EDGAR (דוחות 8-K סעיף 2.02) ונרות יומיים מאוחדים (SIP) של Alpaca",
+   "integration": "not_integrated",
+   "source_path": "skills/earnings-trade-analyzer/SKILL.md",
+   "scripts": [
+    "scripts/_fmp_compat.py",
+    "scripts/_market_calendar.py",
+    "scripts/analyze_earnings_trades.py",
+    "scripts/fmp_client.py",
+    "scripts/report_generator.py",
+    "scripts/scorer.py"
+   ]
+  },
+  {
+   "id": "economic-calendar-fetcher",
+   "category": "requires_registration",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "הקוד המקורי מחייב FMP_API_KEY",
+   "service": "Financial Modeling Prep (FMP) — חשבון חינמי",
+   "unlocks": "לוח אירועי מאקרו נוסף; כבר מכוסה חלקית ע״י fxmacrodata-calendar הפעיל",
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/economic-calendar-fetcher/SKILL.md",
+   "scripts": [
+    "scripts/fmp_client.py",
+    "scripts/get_economic_calendar.py"
+   ]
+  },
+  {
+   "id": "edge-candidate-agent",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "תהליך מחקר אסטרטגיות מבוסס סוכן שפה עם ייצוא לצנרת חיצונית; אין רכיב הרצה אוטומטי לסינון היומי",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/edge-candidate-agent/SKILL.md",
+   "scripts": [
+    "scripts/auto_detect_candidates.py",
+    "scripts/candidate_contract.py",
+    "scripts/export_candidate.py",
+    "scripts/validate_candidate.py"
+   ]
+  },
+  {
+   "id": "edge-concept-synthesizer",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "שלב בצנרת מחקר אסטרטגיות מבוססת סוכן שפה; אין רכיב הרצה אוטומטי לסינון היומי",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/edge-concept-synthesizer/SKILL.md",
+   "scripts": [
+    "scripts/synthesize_edge_concepts.py"
+   ]
+  },
+  {
+   "id": "edge-hint-extractor",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "מפיק רמזים למחקר אסטרטגיות (בעיקר בעזרת סוכן שפה) לשלבים שאינם מופעלים; אינו אות סינון",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/edge-hint-extractor/SKILL.md",
+   "scripts": [
+    "scripts/build_hints.py"
+   ]
+  },
+  {
+   "id": "edge-pipeline-orchestrator",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "מתזמר צנרת מחקר אסטרטגיות מבוססת סוכן שפה; אין רכיב הרצה אוטומטי לסינון היומי",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/edge-pipeline-orchestrator/SKILL.md",
+   "scripts": [
+    "scripts/orchestrate_edge_pipeline.py"
+   ]
+  },
+  {
+   "id": "edge-signal-aggregator",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "מאגד אותות מכלי edge, theme ו־13F שאינם זמינים או אינם רלוונטיים; המנוע המקומי כבר משקלל את המקורות הזמינים",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/edge-signal-aggregator/SKILL.md",
+   "scripts": [
+    "scripts/aggregate_signals.py"
+   ]
+  },
+  {
+   "id": "edge-strategy-designer",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "תכנון טיוטות אסטרטגיה בצנרת מחקר מבוססת סוכן שפה",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/edge-strategy-designer/SKILL.md",
+   "scripts": [
+    "scripts/design_strategy_drafts.py"
+   ]
+  },
+  {
+   "id": "edge-strategy-reviewer",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "סקירת טיוטות אסטרטגיה בצנרת מחקר מבוססת סוכן שפה",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/edge-strategy-reviewer/SKILL.md",
+   "scripts": [
+    "scripts/review_strategy_drafts.py"
+   ]
+  },
+  {
+   "id": "exposure-coach",
+   "category": "partial",
+   "runtime_state": "runtime_partial_inputs",
+   "evidence_at": "2026-12-12T19:20:30Z",
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "חסרים חלק מהקלטים",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "upstream_runtime_adapter",
+   "source_path": "skills/exposure-coach/SKILL.md",
+   "scripts": [
+    "scripts/calculate_exposure.py",
+    "scripts/evaluation_coverage.py",
+    "scripts/provenance_contract.py",
+    "scripts/sector_contract.py"
+   ]
+  },
+  {
+   "id": "finviz-screener",
+   "category": "partial",
+   "runtime_state": "runtime_manual_link",
+   "evidence_at": "2026-12-12T19:20:30Z",
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FINVIZ_API_KEY"
+   ],
+   "reason": "קישור לבדיקה ידנית בלבד",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "public_manual_link",
+   "source_path": "skills/finviz-screener/SKILL.md",
+   "scripts": [
+    "scripts/open_finviz_screener.py"
+   ]
+  },
+  {
+   "id": "ftd-detector",
+   "category": "not_implemented",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "טרם מומש",
+   "service": null,
+   "unlocks": null,
+   "free_path": "נרות יומיים מאוחדים (SIP) של SPY ו־QQQ מ־Alpaca כמייצגי S&P 500 ו־Nasdaq",
+   "integration": "not_integrated",
+   "source_path": "skills/ftd-detector/SKILL.md",
+   "scripts": [
+    "scripts/_market_calendar.py",
+    "scripts/_price_bars.py",
+    "scripts/fmp_client.py",
+    "scripts/ftd_detector.py",
+    "scripts/ftd_lifecycle.py",
+    "scripts/post_ftd_monitor.py",
+    "scripts/rally_tracker.py",
+    "scripts/report_generator.py"
+   ]
+  },
+  {
+   "id": "futures-position-sizer",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "חישוב גודל פוזיציה בחוזים עתידיים; המערכת אינה סוחרת בחוזים",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/futures-position-sizer/SKILL.md",
+   "scripts": [
+    "scripts/futures_position_sizer.py",
+    "scripts/futures_sizing.py"
+   ]
+  },
+  {
+   "id": "fxmacrodata-calendar",
+   "category": "blocked",
+   "runtime_state": "runtime_source_unavailable",
+   "evidence_at": "2026-12-12T19:20:34Z",
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FXMACRODATA_API_KEY"
+   ],
+   "reason": "מקור הנתונים אינו זמין",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "adapter_pending_deployment",
+   "source_path": "skills/fxmacrodata-calendar/SKILL.md",
+   "scripts": [
+    "scripts/fetch_calendar.py"
+   ]
+  },
+  {
+   "id": "ibd-distribution-day-monitor",
+   "category": "not_implemented",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY",
+    "REFRESH_TOKEN"
+   ],
+   "reason": "טרם מומש",
+   "service": null,
+   "unlocks": null,
+   "free_path": "נרות יומיים מאוחדים (SIP) של SPY ו־QQQ מ־Alpaca, כולל מחזור מאוחד",
+   "integration": "not_integrated",
+   "source_path": "skills/ibd-distribution-day-monitor/SKILL.md",
+   "scripts": [
+    "scripts/_fmp_compat.py",
+    "scripts/_market_calendar.py",
+    "scripts/data_loader.py",
+    "scripts/distribution_day_tracker.py",
+    "scripts/exposure_policy.py",
+    "scripts/fmp_client.py",
+    "scripts/history_utils.py",
+    "scripts/ibd_monitor.py",
+    "scripts/math_utils.py",
+    "scripts/models.py",
+    "scripts/report_generator.py",
+    "scripts/risk_classifier.py"
+   ]
+  },
+  {
+   "id": "institutional-flow-tracker",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "דיווחי 13F רבעוניים מתפרסמים בפיגור של עד 45 יום; אינם רלוונטיים לאופק 1–2 ימים",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/institutional-flow-tracker/SKILL.md",
+   "scripts": [
+    "scripts/analyze_single_stock.py",
+    "scripts/data_quality.py",
+    "scripts/fmp_client.py",
+    "scripts/track_institution_portfolio.py",
+    "scripts/track_institutional_flow.py"
+   ]
+  },
+  {
+   "id": "kanchi-dividend-review-monitor",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "ניטור תיק דיבידנד לטווח ארוך",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/kanchi-dividend-review-monitor/SKILL.md",
+   "scripts": [
+    "scripts/build_review_queue.py"
+   ]
+  },
+  {
+   "id": "kanchi-dividend-sop",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "נוהל השקעת דיבידנד לטווח ארוך",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/kanchi-dividend-sop/SKILL.md",
+   "scripts": [
+    "scripts/build_entry_signals.py",
+    "scripts/build_sop_plan.py",
+    "scripts/dividend_basis.py",
+    "scripts/event_scanner.py",
+    "scripts/fmp_client.py",
+    "scripts/payout_safety.py",
+    "scripts/regular_yield_history.py",
+    "scripts/sourced_financials.py",
+    "scripts/thresholds.py",
+    "scripts/verdict.py"
+   ]
+  },
+  {
+   "id": "kanchi-dividend-us-tax-accounting",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "מיסוי דיבידנדים וחשבונות; אינו ניתוח שוק",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/kanchi-dividend-us-tax-accounting/SKILL.md",
+   "scripts": [
+    "scripts/build_tax_planning_sheet.py"
+   ]
+  },
+  {
+   "id": "macro-regime-detector",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "זיהוי משטר מאקרו לאופק של 1–2 שנים; שערי רוחב השוק והמגמה הפעילים מכסים את מצב השוק לטווח הקצר",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/macro-regime-detector/SKILL.md",
+   "scripts": [
+    "scripts/fmp_client.py",
+    "scripts/macro_regime_detector.py",
+    "scripts/report_generator.py",
+    "scripts/scorer.py"
+   ]
+  },
+  {
+   "id": "manifoldbt-backtester",
+   "category": "not_implemented",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "טרם מומש",
+   "service": null,
+   "unlocks": null,
+   "free_path": "מנוע manifoldbt בקוד פתוח (Rust); תלות כבדה ב־Pi. בדיקת העבר המקומית מכסה כרגע את הצורך",
+   "integration": "not_integrated",
+   "source_path": "skills/manifoldbt-backtester/SKILL.md",
+   "scripts": [
+    "scripts/bridge.py",
+    "scripts/round_trips.py",
+    "scripts/run_backtest.py",
+    "scripts/spec.py"
+   ]
+  },
+  {
+   "id": "market-breadth-analyzer",
+   "category": "active",
+   "runtime_state": "runtime_observed",
+   "evidence_at": "2026-12-12T19:20:30Z",
+   "role": "selection_gate",
+   "selection_integration": true,
+   "approval_integration": false,
+   "selection_rule": "Both engines must be observed, fresh <=2h, source date <=5 days, score >=50/100. Otherwise no new candidates.",
+   "required_env": [],
+   "reason": "תוצאת מחקר עדכנית",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "upstream_runtime_adapter",
+   "source_path": "skills/market-breadth-analyzer/SKILL.md",
+   "scripts": [
+    "scripts/csv_client.py",
+    "scripts/evaluation_coverage.py",
+    "scripts/history_tracker.py",
+    "scripts/market_breadth_analyzer.py",
+    "scripts/provenance_contract.py",
+    "scripts/report_generator.py",
+    "scripts/scorer.py"
+   ]
+  },
+  {
+   "id": "market-environment-analysis",
+   "category": "partial",
+   "runtime_state": "partial_local_implementation_unverified",
+   "evidence_at": null,
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "מימוש מקומי חלקי; ריצה לא אומתה",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "local_partial",
+   "source_path": "skills/market-environment-analysis/SKILL.md",
+   "scripts": [
+    "scripts/_market_calendar.py",
+    "scripts/market_utils.py"
+   ]
+  },
+  {
+   "id": "market-news-analyst",
+   "category": "not_implemented",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "טרם מומש",
+   "service": null,
+   "unlocks": null,
+   "free_path": "חדשות Alpaca ומדידת תגובת מחיר בפועל (תשואה עודפת מול SPY) במקום ניתוח סוכן שפה",
+   "integration": "not_integrated",
+   "source_path": "skills/market-news-analyst/SKILL.md",
+   "scripts": []
+  },
+  {
+   "id": "market-top-detector",
+   "category": "not_implemented",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "טרם מומש",
+   "service": null,
+   "unlocks": null,
+   "free_path": "ימי הפצה של SPY/QQQ ותעודות סל סקטוריאליות מ־Alpaca",
+   "integration": "not_integrated",
+   "source_path": "skills/market-top-detector/SKILL.md",
+   "scripts": [
+    "scripts/_market_calendar.py",
+    "scripts/_price_bars.py",
+    "scripts/breadth_csv_client.py",
+    "scripts/fmp_client.py",
+    "scripts/historical_comparator.py",
+    "scripts/market_top_detector.py",
+    "scripts/price_bar_utils.py",
+    "scripts/report_generator.py",
+    "scripts/scenario_engine.py",
+    "scripts/scorer.py",
+    "scripts/utils.py"
+   ]
+  },
+  {
+   "id": "mt5-robot-tester",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "בדיקת רובוטים ב־MetaTrader 5; פלטפורמה שאינה בשימוש",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/mt5-robot-tester/SKILL.md",
+   "scripts": [
+    "scripts/dashboard.py",
+    "scripts/mt5_batch_tester.py",
+    "scripts/mt5_common.py",
+    "scripts/mt5_learnings.py",
+    "scripts/parse_mt5_optimization.py",
+    "scripts/parse_mt5_report.py"
+   ]
+  },
+  {
+   "id": "news-reaction-failure-analyzer",
+   "category": "partial",
+   "runtime_state": "partial_local_implementation_unverified",
+   "evidence_at": null,
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "מימוש מקומי חלקי; ריצה לא אומתה",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "upstream_math_adapter_partial",
+   "source_path": "skills/news-reaction-failure-analyzer/SKILL.md",
+   "scripts": [
+    "scripts/analyze_news_reaction.py",
+    "scripts/fmp_client.py",
+    "scripts/reaction_math.py"
+   ]
+  },
+  {
+   "id": "options-strategy-advisor",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "אסטרטגיות אופציות; המערכת אינה סוחרת באופציות",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/options-strategy-advisor/SKILL.md",
+   "scripts": [
+    "scripts/black_scholes.py",
+    "scripts/fmp_client.py"
+   ]
+  },
+  {
+   "id": "pair-trade-screener",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "מסחר זוגות מחייב מכירה בחסר; התיק המדומה בצד הקנייה בלבד",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/pair-trade-screener/SKILL.md",
+   "scripts": [
+    "scripts/analyze_spread.py",
+    "scripts/find_pairs.py",
+    "scripts/fmp_client.py",
+    "scripts/pair_fmp_client.py",
+    "scripts/statsmodels_support.py"
+   ]
+  },
+  {
+   "id": "parabolic-short-trade-planner",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "ALPACA_API_KEY",
+    "FMP_API_KEY"
+   ],
+   "reason": "תוכניות מכירה בחסר; התיק המדומה בצד הקנייה בלבד",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/parabolic-short-trade-planner/SKILL.md",
+   "scripts": [
+    "scripts/_fmp_compat.py",
+    "scripts/_market_calendar.py",
+    "scripts/bar_normalizer.py",
+    "scripts/broker_short_inventory_adapter.py",
+    "scripts/check_live_apis.py",
+    "scripts/fmp_client.py",
+    "scripts/generate_pre_market_plan.py",
+    "scripts/intraday_size_resolver.py",
+    "scripts/intraday_state_machine.py",
+    "scripts/intraday_state_store.py",
+    "scripts/invalidation_rules.py",
+    "scripts/manual_reasons.py",
+    "scripts/market_clock.py",
+    "scripts/math_helpers.py",
+    "scripts/monitor_intraday_trigger.py",
+    "scripts/parabolic_report_generator.py",
+    "scripts/parabolic_scorer.py",
+    "scripts/screen_parabolic.py",
+    "scripts/size_recipe_builder.py",
+    "scripts/ssr_state_tracker.py",
+    "scripts/state_caps.py",
+    "scripts/vwap.py"
+   ]
+  },
+  {
+   "id": "pead-screener",
+   "category": "not_implemented",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "טרם מומש",
+   "service": null,
+   "unlocks": null,
+   "free_path": "SEC EDGAR (8-K סעיף 2.02) ונרות שבועיים של Alpaca",
+   "integration": "not_integrated",
+   "source_path": "skills/pead-screener/SKILL.md",
+   "scripts": [
+    "scripts/_fmp_compat.py",
+    "scripts/_price_bars.py",
+    "scripts/fmp_client.py",
+    "scripts/price_bar_utils.py",
+    "scripts/report_generator.py",
+    "scripts/scorer.py",
+    "scripts/screen_pead.py"
+   ]
+  },
+  {
+   "id": "portfolio-manager",
+   "category": "blocked",
+   "runtime_state": "runtime_no_closed_trades",
+   "evidence_at": "2026-12-12T19:21:06Z",
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "ALPACA_API_KEY"
+   ],
+   "reason": "אין עסקאות סגורות למדידה",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "local_paper_only",
+   "source_path": "skills/portfolio-manager/SKILL.md",
+   "scripts": [
+    "scripts/check_alpaca_connection.py",
+    "scripts/normalize_alpaca_positions.py",
+    "scripts/reconcile_positions.py",
+    "scripts/review_csv.py"
+   ]
+  },
+  {
+   "id": "position-sizer",
+   "category": "partial",
+   "runtime_state": "partial_local_implementation_unverified",
+   "evidence_at": null,
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "מימוש מקומי חלקי; ריצה לא אומתה",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "upstream_code_integrated",
+   "source_path": "skills/position-sizer/SKILL.md",
+   "scripts": [
+    "scripts/position_sizer.py"
+   ]
+  },
+  {
+   "id": "pre-trade-discipline-gate",
+   "category": "active",
+   "runtime_state": "runtime_no_actionable_orders",
+   "evidence_at": "2026-12-12T19:21:07Z",
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "הופעל; אין הצעות לבדיקה",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/pre-trade-discipline-gate/SKILL.md",
+   "scripts": [
+    "scripts/approved_rules.py",
+    "scripts/check_pre_trade_discipline.py",
+    "scripts/manage_approved_rules.py",
+    "scripts/review_rule_adherence.py",
+    "scripts/review_rule_experiment.py"
+   ]
+  },
+  {
+   "id": "residual-edge-analyzer",
+   "category": "not_implemented",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "טרם מומש",
+   "service": null,
+   "unlocks": null,
+   "free_path": "סדרת התשואות של ההמלצות שנמדדו מול SPY; דורש מדגם מספיק",
+   "integration": "not_integrated",
+   "source_path": "skills/residual-edge-analyzer/SKILL.md",
+   "scripts": [
+    "scripts/analyze_residual_edge.py"
+   ]
+  },
+  {
+   "id": "scenario-analyzer",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "תרחישי חדשות ל־18 חודשים מבוססי סוכן שפה; אופק שונה. השפעת חדשות לטווח קצר נמדדת במנוע החדשות המקומי",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/scenario-analyzer/SKILL.md",
+   "scripts": []
+  },
+  {
+   "id": "sector-analyst",
+   "category": "active",
+   "runtime_state": "runtime_observed",
+   "evidence_at": "2026-12-12T19:20:30Z",
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "תוצאת מחקר עדכנית",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "upstream_runtime_adapter",
+   "source_path": "skills/sector-analyst/SKILL.md",
+   "scripts": [
+    "scripts/analyze_sector_rotation.py"
+   ]
+  },
+  {
+   "id": "signal-postmortem",
+   "category": "not_implemented",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "טרם מומש",
+   "service": null,
+   "unlocks": null,
+   "free_path": "תוצאות ההמלצות שנמדדו במערכת המעקב המקומית",
+   "integration": "not_integrated",
+   "source_path": "skills/signal-postmortem/SKILL.md",
+   "scripts": [
+    "scripts/fmp_client.py",
+    "scripts/postmortem_analyzer.py",
+    "scripts/postmortem_fmp_client.py",
+    "scripts/postmortem_recorder.py"
+   ]
+  },
+  {
+   "id": "skill-designer",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "כלי מטא ליצירת Skills",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/skill-designer/SKILL.md",
+   "scripts": [
+    "scripts/build_design_prompt.py"
+   ]
+  },
+  {
+   "id": "skill-idea-miner",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "כלי מטא לכריית רעיונות מיומני Claude Code",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/skill-idea-miner/SKILL.md",
+   "scripts": [
+    "scripts/__init__.py",
+    "scripts/mine_session_logs.py",
+    "scripts/score_ideas.py"
+   ]
+  },
+  {
+   "id": "skill-integration-tester",
+   "category": "partial",
+   "runtime_state": "runtime_structural_check",
+   "evidence_at": "2026-12-12T19:20:30Z",
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "בדיקת מבנה בלבד",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "upstream_runtime_adapter",
+   "source_path": "skills/skill-integration-tester/SKILL.md",
+   "scripts": [
+    "scripts/validate_workflows.py"
+   ]
+  },
+  {
+   "id": "stanley-druckenmiller-investment",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "סינתזת מאקרו לאופק חודשים שתלויה בשמונה כלים, חלקם מחייבים הרשמה; שערי השוק הפעילים מכסים את האופק הקצר",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/stanley-druckenmiller-investment/SKILL.md",
+   "scripts": [
+    "scripts/allocation_engine.py",
+    "scripts/report_generator.py",
+    "scripts/report_loader.py",
+    "scripts/scorer.py",
+    "scripts/strategy_synthesizer.py"
+   ]
+  },
+  {
+   "id": "stockbee-20pct-study",
+   "category": "blocked",
+   "runtime_state": "runtime_price_source_unavailable",
+   "evidence_at": "2026-12-12T19:20:34Z",
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "מצב לא ידוע",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "adapter_pending_deployment",
+   "source_path": "skills/stockbee-20pct-study/SKILL.md",
+   "scripts": [
+    "scripts/fmp_client.py",
+    "scripts/run_20pct_study.py"
+   ]
+  },
+  {
+   "id": "stockbee-episodic-pivot-analyzer",
+   "category": "not_implemented",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "טרם מומש",
+   "service": null,
+   "unlocks": null,
+   "free_path": "חדשות Alpaca, נרות SIP (פער ומחזור) ו־SEC EDGAR",
+   "integration": "not_integrated",
+   "source_path": "skills/stockbee-episodic-pivot-analyzer/SKILL.md",
+   "scripts": [
+    "scripts/analyze_ep.py",
+    "scripts/fmp_client.py"
+   ]
+  },
+  {
+   "id": "stockbee-exhaustion-hammer-screener",
+   "category": "blocked",
+   "runtime_state": "runtime_price_source_unavailable",
+   "evidence_at": "2026-12-12T19:20:34Z",
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "מצב לא ידוע",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "adapter_pending_deployment",
+   "source_path": "skills/stockbee-exhaustion-hammer-screener/SKILL.md",
+   "scripts": [
+    "scripts/evaluation_coverage.py",
+    "scripts/fmp_client.py",
+    "scripts/screen_exhaustion_hammer.py"
+   ]
+  },
+  {
+   "id": "stockbee-momentum-burst-screener",
+   "category": "blocked",
+   "runtime_state": "runtime_price_source_unavailable",
+   "evidence_at": "2026-12-12T19:20:34Z",
+   "role": "tie_breaker",
+   "selection_integration": true,
+   "approval_integration": false,
+   "selection_rule": "Fresh completed-session original-source pattern evidence only breaks equal local screen scores; no new candidates or overrides of liquidity, news, risk, context or daily limits.",
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "מצב לא ידוע",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "upstream_adapter_partial",
+   "source_path": "skills/stockbee-momentum-burst-screener/SKILL.md",
+   "scripts": [
+    "scripts/_market_calendar.py",
+    "scripts/evaluation_coverage.py",
+    "scripts/fmp_client.py",
+    "scripts/screen_momentum_burst.py"
+   ]
+  },
+  {
+   "id": "stockbee-setup-fluency-trainer",
+   "category": "blocked",
+   "runtime_state": "runtime_missing_database",
+   "evidence_at": "2026-12-12T19:21:06Z",
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "אין נתונים למנוע",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/stockbee-setup-fluency-trainer/SKILL.md",
+   "scripts": [
+    "scripts/build_model_book.py",
+    "scripts/decision_replay.py",
+    "scripts/fmp_client.py"
+   ]
+  },
+  {
+   "id": "strategy-pivot-designer",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "כלי מטא לשינוי אסטרטגיה בתהליך Backtest מבוסס סוכן שפה",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/strategy-pivot-designer/SKILL.md",
+   "scripts": [
+    "scripts/detect_stagnation.py",
+    "scripts/generate_pivots.py"
+   ]
+  },
+  {
+   "id": "technical-analyst",
+   "category": "blocked",
+   "runtime_state": "runtime_price_source_unavailable",
+   "evidence_at": "2026-12-12T19:20:34Z",
+   "role": "tie_breaker",
+   "selection_integration": true,
+   "approval_integration": false,
+   "selection_rule": "Fresh completed-session original-source pattern evidence only breaks equal local screen scores; no new candidates or overrides of liquidity, news, risk, context or daily limits.",
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "מצב לא ידוע",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "local_partial",
+   "source_path": "skills/technical-analyst/SKILL.md",
+   "scripts": [
+    "scripts/_price_bars.py",
+    "scripts/check_weekly_price_action.py",
+    "scripts/fmp_client.py",
+    "scripts/weekly_price_action.py"
+   ]
+  },
+  {
+   "id": "theme-detector",
+   "category": "requires_registration",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FINVIZ_API_KEY",
+    "FMP_API_KEY"
+   ],
+   "reason": "הקוד המקורי מחייב FMP או Finviz Elite",
+   "service": "Financial Modeling Prep (FMP) — חשבון חינמי (Finviz Elite בתשלום ולכן אינו אפשרי)",
+   "unlocks": "זיהוי נושאים חמים בין תעשיות",
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/theme-detector/SKILL.md",
+   "scripts": [
+    "scripts/_market_calendar.py",
+    "scripts/config_loader.py",
+    "scripts/default_theme_config.py",
+    "scripts/etf_scanner.py",
+    "scripts/finviz_performance_client.py",
+    "scripts/fmp_adapter.py",
+    "scripts/fmp_client.py",
+    "scripts/leadership.py",
+    "scripts/report_generator.py",
+    "scripts/representative_stock_selector.py",
+    "scripts/scorer.py",
+    "scripts/theme_detector.py",
+    "scripts/theme_history.py",
+    "scripts/theme_matcher.py",
+    "scripts/uptrend_client.py"
+   ]
+  },
+  {
+   "id": "trade-hypothesis-ideator",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "יצירת השערות מסחר באמצעות סוכן שפה; אין רכיב הרצה אוטומטי",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/trade-hypothesis-ideator/SKILL.md",
+   "scripts": [
+    "scripts/run_hypothesis_ideator.py"
+   ]
+  },
+  {
+   "id": "trade-performance-coach",
+   "category": "blocked",
+   "runtime_state": "runtime_no_closed_trades",
+   "evidence_at": "2026-12-12T19:21:06Z",
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "אין עסקאות סגורות למדידה",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/trade-performance-coach/SKILL.md",
+   "scripts": [
+    "scripts/review_trade_performance.py"
+   ]
+  },
+  {
+   "id": "trader-memory-core",
+   "category": "not_implemented",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "טרם מומש",
+   "service": null,
+   "unlocks": null,
+   "free_path": "יומן ההמלצות המקומי ומחזור החיים של כל המלצה",
+   "integration": "not_integrated",
+   "source_path": "skills/trader-memory-core/SKILL.md",
+   "scripts": [
+    "scripts/fmp_client.py",
+    "scripts/fmp_price_adapter.py",
+    "scripts/thesis_ingest.py",
+    "scripts/thesis_review.py",
+    "scripts/thesis_store.py",
+    "scripts/trader_memory_cli.py"
+   ]
+  },
+  {
+   "id": "trading-skills-navigator",
+   "category": "partial",
+   "runtime_state": "runtime_workflow_guidance",
+   "evidence_at": "2026-12-12T19:20:30Z",
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "ALPACA_API_KEY",
+    "FINVIZ_API_KEY",
+    "FMP_API_KEY"
+   ],
+   "reason": "הכוונת תהליך בלבד",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "upstream_runtime_adapter",
+   "source_path": "skills/trading-skills-navigator/SKILL.md",
+   "scripts": [
+    "scripts/build_snapshot.py",
+    "scripts/intent_benchmark.py",
+    "scripts/recommend.py"
+   ]
+  },
+  {
+   "id": "uptrend-analyzer",
+   "category": "active",
+   "runtime_state": "runtime_observed",
+   "evidence_at": "2026-12-12T19:20:30Z",
+   "role": "selection_gate",
+   "selection_integration": true,
+   "approval_integration": false,
+   "selection_rule": "Both engines must be observed, fresh <=2h, source date <=5 days, score >=50/100. Otherwise no new candidates.",
+   "required_env": [],
+   "reason": "תוצאת מחקר עדכנית",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "upstream_runtime_adapter",
+   "source_path": "skills/uptrend-analyzer/SKILL.md",
+   "scripts": [
+    "scripts/data_fetcher.py",
+    "scripts/evaluation_coverage.py",
+    "scripts/provenance_contract.py",
+    "scripts/report_generator.py",
+    "scripts/scorer.py",
+    "scripts/uptrend_analyzer.py"
+   ]
+  },
+  {
+   "id": "us-market-bubble-detector",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "הערכת סיכון בועה לטווח ארוך, הנשענת על נתונים (Put/Call, חוב מרווח, הנפקות) ללא API חינמי יציב",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/us-market-bubble-detector/SKILL.md",
+   "scripts": [
+    "scripts/bubble_scorer.py"
+   ]
+  },
+  {
+   "id": "us-stock-analysis",
+   "category": "partial",
+   "runtime_state": "partial_local_implementation_unverified",
+   "evidence_at": null,
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "מימוש מקומי חלקי; ריצה לא אומתה",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "local_partial_sec_annual",
+   "source_path": "skills/us-stock-analysis/SKILL.md",
+   "scripts": []
+  },
+  {
+   "id": "us-undervalued-growth-screener",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "סינון GARP לטווח ארוך (וגם דורש FMP); האופק שונה מ־1–2 ימים",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/us-undervalued-growth-screener/SKILL.md",
+   "scripts": [
+    "scripts/build_discovery_pool.py",
+    "scripts/build_provider_prefilter_pool.py",
+    "scripts/bundle_run_artifacts.py",
+    "scripts/coverage_semantics.py",
+    "scripts/estimate_snapshot.py",
+    "scripts/evaluate_candidates.py",
+    "scripts/evaluation_candidate.py",
+    "scripts/evaluation_common.py",
+    "scripts/evaluation_financials.py",
+    "scripts/evaluation_ranking.py",
+    "scripts/evaluation_report.py",
+    "scripts/evaluation_valuation.py",
+    "scripts/fmp_client.py",
+    "scripts/manage_run_state.py",
+    "scripts/normalize_estimates.py",
+    "scripts/pipeline_common.py",
+    "scripts/pipeline_discover.py",
+    "scripts/pipeline_enrichment.py",
+    "scripts/pipeline_snapshot.py",
+    "scripts/pipeline_universe.py",
+    "scripts/prepublish_audit.py",
+    "scripts/research_contract.py",
+    "scripts/run_pipeline.py",
+    "scripts/screen_universe.py",
+    "scripts/screening_semantics.py",
+    "scripts/skill_version.py"
+   ]
+  },
+  {
+   "id": "value-dividend-screener",
+   "category": "not_relevant",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FINVIZ_API_KEY",
+    "FMP_API_KEY"
+   ],
+   "reason": "סינון ערך ודיבידנד לטווח ארוך",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "not_integrated",
+   "source_path": "skills/value-dividend-screener/SKILL.md",
+   "scripts": [
+    "scripts/_price_bars.py",
+    "scripts/dividend_history.py",
+    "scripts/fmp_client.py",
+    "scripts/screen_dividend_stocks.py"
+   ]
+  },
+  {
+   "id": "vcp-screener",
+   "category": "not_implemented",
+   "runtime_state": "catalog_only",
+   "evidence_at": null,
+   "role": "none",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [
+    "FMP_API_KEY"
+   ],
+   "reason": "טרם מומש",
+   "service": null,
+   "unlocks": null,
+   "free_path": "נרות יומיים מאוחדים (SIP) של Alpaca על מאגר המניות המדורג",
+   "integration": "not_integrated",
+   "source_path": "skills/vcp-screener/SKILL.md",
+   "scripts": [
+    "scripts/_fmp_compat.py",
+    "scripts/_price_bars.py",
+    "scripts/coverage_client.py",
+    "scripts/evaluation_coverage.py",
+    "scripts/fmp_client.py",
+    "scripts/historical_report.py",
+    "scripts/historical_scanner.py",
+    "scripts/price_bar_utils.py",
+    "scripts/report_generator.py",
+    "scripts/scorer.py",
+    "scripts/screen_vcp.py"
+   ]
+  },
+  {
+   "id": "weekly-performance-digest",
+   "category": "blocked",
+   "runtime_state": "runtime_no_closed_trades",
+   "evidence_at": "2026-12-12T19:21:06Z",
+   "role": "research",
+   "selection_integration": false,
+   "approval_integration": false,
+   "selection_rule": null,
+   "required_env": [],
+   "reason": "אין עסקאות סגורות למדידה",
+   "service": null,
+   "unlocks": null,
+   "free_path": null,
+   "integration": "local_period_report",
+   "source_path": "skills/weekly-performance-digest/SKILL.md",
+   "scripts": [
+    "scripts/generate_weekly_digest.py"
+   ]
+  }
+ ]
+}

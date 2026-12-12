@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="retireearly-site" content="v4">
+<title>RetireEarly | פנסיה או פשיטת רגל</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head><body><main>
+<header><div><div class="label">RETIRE EARLY • V4</div><h1>פנסיה או פשיטת רגל</h1><p>מחקר מניות בארה״ב במסחר מדומה בלבד</p></div>
+<details id="site-menu" class="site-menu"><summary>☰ תפריט האתר</summary><nav class="nav" aria-label="ניווט בין מסכים"><a href="#stocks">מניות וגרפים</a><a href="#paper-portfolio">תיק וירטואלי</a><a href="#history">היסטוריה וביצועים</a><a href="#research">מחקר וסריקות</a><a href="#analysis">ניתוח מתקדם</a><a href="#sync">מצב מערכת</a><a href="#tools">74 הכלים</a></nav></details></header>
+
+<details class="panel notice" id="access-panel" open><summary><strong id="state">לא נטענו נתוני מחקר</strong></summary><p id="asof">נתוני המחקר מוצפנים. בעל הקבוצה יכול לבקש מפתח צפייה מכפתור האתר בבוט הטלגרם.</p>
+<div class="controls"><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="מפתח צפייה מהבוט" aria-label="מפתח צפייה"><button class="btn" id="unlock" type="button">פתח נתונים</button><button class="btn secondary" id="lock" type="button">נעל</button></div>
+<label for="file">טעינת דוח פרטי מהמכשיר:</label> <input type="file" id="file" accept=".json,application/json"></details>
+
+<section id="stock-list" class="page" data-page="stocks"><h2>מניות וגרפים</h2><div class="panel"><p id="stock-list-note">פתח את הנתונים המוצפנים כדי לבחור מניה.</p><div id="stock-list-items" class="stock-list"></div></div></section>
+<section id="sync" class="page" data-page="sync" hidden><h2>מצב סנכרון</h2><div class="panel"><p id="sync-meta">טוען מצב פרסום...</p>
+<div class="grid"><div class="panel"><div class="label">פורסם</div><div id="sync-published" class="metric">—</div></div><div class="panel"><div class="label">נתוני המחקר נוצרו</div><div id="sync-snapshot" class="metric">—</div></div><div class="panel"><div class="label">סריקה אוטומטית אחרונה</div><div id="sync-automatic" class="metric small">—</div></div><div class="panel"><div class="label">סריקה לפי דרישה אחרונה</div><div id="sync-manual" class="metric small">—</div></div></div>
+<div class="scroll"><table><thead><tr><th>רכיב</th><th>מצב</th><th>הערה</th></tr></thead><tbody id="sync-engines"></tbody></table></div>
+<p id="sync-release" class="muted"></p><ul id="sync-schedule"></ul></div>
+
+<div class="grid"><div class="panel"><div class="label">יום מסחר שמור</div><div id="session" class="metric">—</div></div><div class="panel"><div class="label">כיסוי סריקה</div><div id="coverage" class="metric">—</div></div><div class="panel"><div class="label">רווח/הפסד ממומש מדומה</div><div id="pnl" class="metric">—</div></div><div class="panel"><div class="label">מסחר אמיתי</div><div class="metric">כבוי</div></div></div>
+
+<h2>פערי נתונים</h2><div class="panel scroll"><p id="gaps-meta">זמין לאחר פתיחת הנתונים המוצפנים</p><table class="wrap"><thead><tr><th>תחום</th><th>פירוט</th><th>חומרה</th></tr></thead><tbody id="gaps"></tbody></table></div>
+
+<h2>מצב מנועי הבוט</h2><div class="panel scroll"><table class="wrap"><thead><tr><th>מנוע</th><th>מצב</th><th>פעילות אחרונה</th><th>פירוט</th></tr></thead><tbody id="bot-engines"></tbody></table><p>הרשומה האחרונה של כל מנוע במסדי הנתונים של הבוט, בקריאה בלבד. "טרם רץ" פירושו שעדיין אין רשומה. סריקת Penny אינה נרשמת כששער השוק סגור.</p></div>
+
+</section>
+<section id="research" class="page" data-page="research" hidden><h2>סריקה לפי דרישה</h2><div class="panel scroll"><div id="manual-meta" class="muted">אין דוח טעון</div><table><thead><tr><th>דירוג</th><th>מניה</th><th>הקשר</th></tr></thead><tbody id="manual"></tbody></table></div>
+<h2>תוצאות מחקר שמורות</h2><div class="panel scroll"><div id="daily-meta" class="muted">אין דוח טעון</div><table><thead><tr><th>מניה</th><th>ציון מחקר</th></tr></thead><tbody id="daily"></tbody></table><p>ציון מחקר אינו הסתברות הצלחה או המלצת קנייה.</p></div>
+<h2>פעילות סריקה תוך־יומית</h2><div class="panel scroll"><table class="wrap"><thead><tr><th>זמן</th><th>מצב</th><th>כיסוי</th><th>עברו סינון טכני</th><th>הסבר</th></tr></thead><tbody id="cycles"></tbody></table><p>הסבר לכל סריקה: שערי השוק, משפך הסינון ופסילות בבדיקות ההמשך. מניה שעברה את הסינון הטכני נבדקת להמשך רק כששני השערים פתוחים.</p></div>
+
+<h2>תמונה משולבת — בדיקת מועמדות</h2><div class="panel"><p id="joined-meta">טרם התקבל דוח משולב</p><details><summary>תקציר מחקר לשיתוף בקבוצת הטלגרם</summary><pre id="group-research-text" class="prewrap"></pre></details>
+<div class="scroll"><table><thead><tr><th>מניה</th><th>מקור הסינון</th><th>כניסה / סטופ / יעד מותנים</th><th>דוחות כספיים</th><th>תגובה לחדשות</th><th>בדיקות חסרות</th></tr></thead><tbody id="joined-items"></tbody></table></div>
+<p>מחקר בלבד, אין המלצת קנייה או ביצוע פקודות. ציוני רוחב שוק ומגמה אינם בלתי תלויים. תוכנית מחיר מבוססת יום מסחר שהושלם בלבד.</p></div>
+
+</section>
+<section id="analysis" class="page" data-page="analysis" hidden><h2>מחקר מתקדם</h2><div class="panel"><p id="advanced-meta">ממתין לנתונים מוצפנים</p>
+<h3>ניתוח דוחות כספיים שנתיים — SEC</h3><div class="scroll"><table><thead><tr><th>מניה</th><th>תקופת דיווח</th><th>צמיחת הכנסות</th><th>שולי רווח</th><th>תזרים חופשי</th><th>מקור</th></tr></thead><tbody id="fundamentals"></tbody></table></div>
+<h3>תוכנית מחקר מותנית ל־1–2 ימי מסחר</h3><div class="scroll"><table><thead><tr><th>מניה</th><th>סטטוס</th><th>כניסה מותנית $</th><th>Stop Loss $</th><th>יעד $</th><th>יחס תשואה/סיכון</th><th>כמות מדומה</th></tr></thead><tbody id="plans"></tbody></table></div>
+<p>תרחיש מחקר בלבד, על בסיס ATR של יום מסחר שהושלם, עם הנחת תיק מדומה $1,000. אין פקודות פעילות. מחיר בפועל עלול לחרוג מהסטופ.</p>
+<h3>תגובת המחיר לאחר פרסום חדשות</h3><div class="scroll"><table><thead><tr><th>מניה</th><th>יום</th><th>מספר פרסומים</th><th>תשואה יום 1</th><th>עודף מול SPY</th><th>עודף יומיים</th><th>Z-Score יום 1</th></tr></thead><tbody id="reactions"></tbody></table></div>
+<p>תשואת סגירה מול מדד ייחוס; קשר בזמן אינו מוכיח סיבתיות. טרם נמדדו חלונות שטרם הסתיימו.</p></div>
+
+</section>
+<section id="performance" class="page" data-page="history" hidden><h2>ביצועים יומיים, שבועיים וחודשיים</h2><div class="panel scroll"><table><thead><tr><th>תקופה</th><th>מימושים</th><th>הצלחה</th><th>רווח/הפסד $</th><th>מדגם יום 1</th><th>עודף מול SPY יום 1</th><th>מדגם יום 2</th><th>עודף מול SPY יום 2</th></tr></thead><tbody id="periods"></tbody></table><p>רווח ממומש בתיק מדומה בלבד; אין שערוך פוזיציות פתוחות. מדגם המחקר כולל רק תוצאות שהבשילו.</p></div>
+<h2>ביצועי מעקב קדימה — עסקאות מדומות</h2><div class="panel"><p id="perf-meta">ממתין לנתונים מוצפנים</p><p id="perf-curve" class="muted"></p>
+<p>שלוש מדידות נפרדות שאינן מתערבבות: <strong>מעקב קדימה</strong> (כאן) — כל מועמדת שפורסמה, עם תוכנית כניסה, סטופ ויעד שהוקפאה ברגע הפרסום ונבדקה רק על נרות שאחריו; <strong>תיק מדומה</strong> — פקודות נייר שאושרו בטלגרם (בהמשך הדף); <strong>Backtest</strong> — בדיקת עבר חקרנית בבוט (📉 בדיקות עבר, לבעלים בלבד), שאינה מוצגת כאן ואינה נכללת במספרים האלה.</p>
+<div class="scroll"><table class="wrap"><thead><tr><th>קבוצה</th><th>עסקאות</th><th>סגורות</th><th>הצלחה</th><th>הצלחה כולל ללא הכרעה</th><th>יעד / סטופ / יציאה בזמן</th><th>רווח/הפסד $</th><th>R ממוצע</th><th>מקדם רווח</th><th>Drawdown מרבי</th></tr></thead><tbody id="perf-groups"></tbody></table></div>
+<h3>ניתוח עסקאות כושלות</h3><p id="perf-failures">אין נתונים</p>
+<div class="scroll"><table><thead><tr><th>הקשר בעת הבחירה</th><th>ערך</th><th>עסקאות סגורות</th><th>הצלחה</th><th>R ממוצע</th><th>הצעה</th></tr></thead><tbody id="postmortem"></tbody></table></div>
+<p id="perf-assumptions" class="muted"></p></div>
+<h2>מעקב קדימה לכל מועמדת חדשה</h2><div class="panel scroll"><table class="wrap"><thead><tr><th>מועד</th><th>מניה</th><th>מסלול</th><th>תוכנית מוקפאת</th><th>עסקה מדומה</th><th>תוצאה</th><th>מחיר ייחוס</th><th>סגירה ראשונה</th><th>סגירה שנייה</th></tr></thead><tbody id="tracked"></tbody></table><p>התוכנית נקבעת ברגע הפרסום ואינה משתנה. העסקה המדומה נבדקת על נרות דקה של המסחר הרגיל בלבד (SIP באיחור של 15+ דקות, עם חזרה ל־IEX), במחירים לא מתואמים: כניסה בלימיט עד סוף יום המסחר הראשון מהפרסום, או בפתיחה הבאה; כשסטופ ויעד באותו נר נספר סטופ; פער פתיחה מתמלא במחיר הפתיחה; יציאה בזמן בסגירת יום המסחר השני; $200 לעסקה ו־0.1% החלקה לכל צד. פעולה תאגידית שמשנה מחיר אחרי הפרסום מסמנת את העסקה כ"ללא הכרעה", והיא נשארת במדגם. הסגירה הראשונה והשנייה הן תשואת סגירה לא מתואמת של IEX ממחיר הייחוס. אין אלה פקודות אמיתיות.</p></div>
+</section>
+<section id="stocks" class="page" data-page="stock" hidden><a class="back-link" href="#stocks">‹ חזרה לרשימת המניות</a><h2 id="stock-title">מניה</h2><div class="panel"><div class="controls" id="stock-picker" hidden><label for="chart-symbol">מניה:</label><select id="chart-symbol"></select></div>
+<p id="stock-summary">פתח את הנתונים המוצפנים כדי לראות את המניות שפורסמו.</p>
+<button id="stock-unlock" class="btn secondary" type="button">פתח נתונים מוצפנים</button>
+<div id="stock-facts" class="stock-facts"></div><div id="stock-actions" class="controls"></div>
+<p class="muted">הוספה לתיק ומכירה דורשות אישור הבעלים בטלגרם. התוכנית והיעדים הם חישוביים, ללא ודאות.</p>
+<p id="chart-meta" class="muted">ממתין לנתונים מוצפנים</p>
+<div id="chart" class="chart" dir="ltr"></div><p id="chart-detail" class="prewrap"></p>
+<ul class="legend"><li><span class="key key-up"></span>נר עולה</li><li><span class="key key-down"></span>נר יורד</li><li><span class="key key-entry"></span>לימיט או כניסה מדומה</li><li><span class="key key-stop"></span>סטופ</li><li><span class="key key-target"></span>יעד</li><li><span class="key key-exit"></span>יציאה מדומה</li><li><span class="key key-pub"></span>יום פרסום</li><li><span class="key key-position"></span>פוזיציה בתיק המדומה</li></ul>
+<p>נרות יומיים לא מתואמים, כמו התוכניות שהוקפאו בפרסום: מ־90 יום לפני הפרסום הראשון ועד היום. מוצגות מועמדות מ־30 הימים האחרונים ופוזיציות פתוחות בתיק המדומה, עד 60 מניות. הנר של היום מוצג רק אחרי סיום המסחר המורחב. נתונים חסרים אינם מושלמים.</p></div></section>
+<section id="history-page" class="page" data-page="history" hidden><h2>היסטוריית המלצות ותוצאות לפי יום פרסום</h2><div class="panel scroll"><table class="wrap"><thead><tr><th>יום פרסום</th><th>מועמדות</th><th>עם תוכנית</th><th>יעד / סטופ / יציאה בזמן</th><th>פתוחות / ממתינות / לא הופעלו / ללא הכרעה</th><th>הצלחה מהסגורות</th><th>רווח/הפסד $</th><th>סגירה ראשונה (ממוצע)</th><th>סגירה שנייה (ממוצע)</th></tr></thead><tbody id="history"></tbody></table><p>כל המועמדות של כל יום, לא רק 100 האחרונות, עד 120 ימי פרסום. ממוצע הסגירה הראשונה והשנייה מחושב ממחיר הייחוס, רק למועמדות שהבשילו; המספר בסוגריים הוא גודל המדגם. המלצות שפורסמו לפני מנגנון המעקב מוצגות בנפרד באותה שורה, עם הסימון "חושב בדיעבד".</p></div>
+<h2>המלצות שפורסמו לפני מנגנון המעקב</h2><div class="panel scroll"><p id="legacy-meta">ממתין לנתונים מוצפנים</p><table class="wrap"><thead><tr><th>מועד פרסום</th><th>מניה</th><th>מסלול</th><th>סימון</th><th>מחיר ייחוס</th><th>סגירה ראשונה</th><th>סגירה שנייה</th><th>שיא / שפל</th><th>סיבה שנשמרה</th></tr></thead><tbody id="legacy"></tbody></table>
+<p>ההמלצות האלה נשלחו לקבוצה לפני שמנגנון המעקב הותקן. אין להן תוכנית מוקפאת ואין עסקה מדומה, ולא נוצרות כאלה בדיעבד. הן אינן נכללות במדדי הביצועים של המעקב קדימה. התוצאה תיאורית בלבד וחושבה בדיעבד מנתוני שוק: מחיר הייחוס הוא פתיחת נר הדקה הראשון במסחר הרגיל שמתחיל אחרי הפרסום (SIP, ובהיעדרו IEX, מחירים לא מתואמים); הסגירות הן הסגירות היומיות של שני ימי המסחר הראשונים שנסגרו אחרי הפרסום; השיא והשפל נמדדים בנרות הדקה מהייחוס ועד הסגירה השנייה. פעולה תאגידית שמשנה את המחיר בחלון הזה מבטלת את החישוב.</p></div>
+</section>
+<section id="portfolio-risk" class="page" data-page="paper-portfolio" hidden><h2>בקרת התיק המדומה</h2><div class="panel"><p id="risk-meta">טרם נטען דוח בקרה מוצפן</p><p id="risk-circuit"></p><p id="risk-discipline"></p><p>הבקרה בודקת הפסד ממומש בלבד: 2% ביום, 5% בשבוע, 8% בחודש, והשהיה של 24 שעות לאחר שני הפסדים רצופים. אין שערוך פוזיציות פתוחות. מעבר בבדיקה אינו אישור לביצוע; אישור הבעלים נשאר בטלגרם.</p></div>
+</section>
+<section id="paper-portfolio" class="page" data-page="paper-portfolio" hidden><h2>התיק הווירטואלי</h2><div class="panel scroll"><p id="portfolio-balance">יתרות יוצגו לאחר פתיחת הנתונים</p><div id="portfolio-actions" class="controls"></div><p>קנייה מדומה עד $200 למניה. מכירה סוגרת את הפוזיציה. האישור בטלגרם; הביצוע לפי פתיחת המסחר המתוכננת לאחר שנתון המחיר זמין. הנתונים באתר מתרעננים אוטומטית, ללא מסחר אמיתי.</p><table><thead><tr><th>מניה</th><th>תאריך</th><th>כמות</th><th>מחיר כניסה</th><th>פעולה</th></tr></thead><tbody id="positions"></tbody></table><p id="portfolio-meta">אין דוח טעון</p>
+<h3>היסטוריית הצעות בתיק המדומה</h3><table><thead><tr><th>יום</th><th>פעולה</th><th>מניה</th><th>מצב</th><th>כמות</th><th>מחיר</th><th>רווח/הפסד $</th></tr></thead><tbody id="portfolio-history"></tbody></table><p class="muted">50 ההצעות האחרונות בכל מצב. מילוי מדומה לפי פתיחת IEX עם החלקה של 0.1%; אישור רק בטלגרם.</p></div></section>
+
+<section id="market-analysis" class="page" data-page="analysis" hidden><h2>ניתוח סקטורים ובקרת איכות</h2><div class="panel"><p id="upstream-meta">טרם התקבל דוח</p><div class="scroll"><table><thead><tr><th>סקטור</th><th>יחס מגמה עולה</th><th>מגמה</th></tr></thead><tbody id="sector-ranks"></tbody></table></div><p id="quality-meta"></p>
+<h3>מנועי רוחב שוק חינמיים</h3><div class="scroll"><table><thead><tr><th>כלי</th><th>מצב</th><th>תאריך מקור</th><th>ציון</th><th>כיסוי / מגמה</th></tr></thead><tbody id="free-engines"></tbody></table></div><p id="free-finviz"></p>
+<h3>ניהול חשיפה ובקרת שילוב</h3><div class="scroll"><table><thead><tr><th>כלי</th><th>מצב</th><th>תוצאה</th><th>מגבלות</th></tr></thead><tbody id="risk-engines"></tbody></table></div></div>
+<h2>לוח מאקרו וסורקי Stockbee</h2><div class="panel"><p id="free-v33-meta"></p><div class="scroll"><table><thead><tr><th>כלי</th><th>מצב</th><th>תאריך / כיסוי</th><th>מועמדות במחקר</th></tr></thead><tbody id="free-v33"></tbody></table></div><p id="macro-events"></p><p>מדגם רשימת המעקב, נתוני IEX ולא כלל השוק. אין הוראות מסחר.</p></div>
+
+</section>
+<section id="tools" class="page" data-page="tools" hidden><h2>74 כלי המקור — מצב בפועל</h2><div class="panel"><p id="tools-meta">טוען את מצב הכלים...</p>
+<div class="grid" id="tool-categories"></div><ul id="tool-rules"></ul>
+<div class="controls"><label for="tool-filter">קטגוריה:</label><select id="tool-filter"><option value="">הכול</option></select><label for="tool-search">חיפוש:</label><input id="tool-search" type="search" autocomplete="off" placeholder="שם כלי"></div>
+<div class="scroll"><table class="wrap"><thead><tr><th>כלי</th><th>קטגוריה</th><th>תפקיד בתהליך</th><th>מצב בפועל</th><th>ראיה אחרונה</th><th>הערה</th><th>מפתחות שמוזכרים בקוד המקור</th></tr></thead><tbody id="tool-rows"></tbody></table></div></div></section>
+
+<footer><p>הנתונים המוצפנים הם תמונת מצב מזמן יצירתם, לא פיד חי. אישורים, סריקה לפי דרישה ופעולות נשארים בטלגרם. המפתח נשמר בזיכרון הדף בלבד ואינו נשלח לשום שרת. אין המלצת השקעה; מסחר מדומה בלבד.</p></footer>
+</main></body></html>

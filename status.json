@@ -1,0 +1,112 @@
+{
+ "schema": 1,
+ "site_version": "4.0",
+ "release": "20261212T091319Z",
+ "commit": "6a32b265ca33a397ecbd5f994c2d27b2ccbf4131",
+ "published_at": "2026-12-12T19:21:40Z",
+ "snapshot_created_at": "2026-12-12T19:21:39Z",
+ "pipeline": {
+  "started_at": "2026-12-12T19:18:58Z",
+  "finished_at": "2026-12-12T19:21:39Z",
+  "interval_minutes": 30,
+  "engines": {
+   "recommendation_tracking": "completed",
+   "charts": "failed",
+   "advanced": "completed",
+   "upstream": "completed",
+   "free": "completed",
+   "offline": "completed",
+   "risk_guards": "completed",
+   "skills": "completed",
+   "performance_reports": "failed"
+  }
+ },
+ "scans": {
+  "automatic": {
+   "last_at": "2026-12-11T20:30:15Z",
+   "state": "complete",
+   "session": "2026-12-11",
+   "coverage": 500,
+   "candidates": 0
+  },
+  "manual": {
+   "last_at": "2026-12-01T13:34:12Z",
+   "state": "complete",
+   "session": "2026-11-30",
+   "coverage": 499,
+   "universe": 500,
+   "matched": 0
+  }
+ },
+ "bot_engines": {
+  "daily_research": {
+   "state": "complete",
+   "last_at": null,
+   "session": "2026-12-11"
+  },
+  "forward": {
+   "state": "shadow_only",
+   "last_at": "2026-12-11T13:04:28Z",
+   "session": "2026-12-11"
+  },
+  "automatic_scan": {
+   "state": "complete",
+   "last_at": "2026-12-11T20:30:15Z",
+   "session": "2026-12-11"
+  },
+  "manual_scan": {
+   "state": "complete",
+   "last_at": "2026-12-01T13:34:12Z",
+   "session": "2026-11-30"
+  },
+  "news": {
+   "state": "complete",
+   "last_at": "2026-12-12T18:54:17Z",
+   "session": null
+  },
+  "penny": {
+   "state": "never",
+   "last_at": null,
+   "session": null
+  },
+  "virtual": {
+   "state": "daily_notice",
+   "last_at": "2026-12-11T13:45:59Z",
+   "session": null
+  },
+  "tracking": {
+   "state": "never",
+   "last_at": null,
+   "session": null
+  },
+  "market_gate": {
+   "state": "closed",
+   "last_at": "2026-12-12T19:20:30Z",
+   "session": null
+  }
+ },
+ "tools": {
+  "active": 7,
+  "partial": 10,
+  "blocked": 9,
+  "requires_registration": 4,
+  "not_implemented": 12,
+  "not_relevant": 32
+ },
+ "demo_delivery": "sent",
+ "publication": {
+  "method": "ssh_deploy_key",
+  "branch": "retire-early-web",
+  "previous_result": "published_verified_8e328962825138eb554620d07402610deae264bf",
+  "previous_at": "2026-12-12T18:49:49Z"
+ },
+ "data_gaps": {
+  "total": 8,
+  "errors": 2
+ },
+ "schedule": {
+  "pipeline": "רענון, הצפנה ופרסום כל 30 דקות",
+  "automatic_scan": "סריקה אוטומטית כל שעתיים בשעות המסחר בארה״ב",
+  "manual_scan": "סריקה לפי דרישה מכפתור בבוט"
+ }
+}
